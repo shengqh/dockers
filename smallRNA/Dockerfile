@@ -2,10 +2,6 @@ FROM shengqh/bioinfo_base:20260828
 
 RUN git config --global pull.rebase false
 
-RUN R -e "install.packages('tidyverse');library('tidyverse')"
-RUN R -e "BiocManager::install(c('vegan', 'yihui/knitr', 'genefilter'))"
-RUN R -e "BiocManager::install()"
-
 ARG BOWTIE_VERSION="1.3.1"
 RUN cd /opt; \
     wget https://github.com/BenLangmead/bowtie/releases/download/v${BOWTIE_VERSION}/bowtie-${BOWTIE_VERSION}-linux-x86_64.zip; \
@@ -41,7 +37,6 @@ RUN cd /opt; \
 
 ENV NGSPERL_VERSION="20260830"
 RUN cd /opt/ngsperl && git pull
-RUN R -e "BiocManager::install(ask=FALSE)"
 
 ARG SPCOUNT_VERSION="0.0.16"
 RUN cd /opt; \
@@ -60,7 +55,6 @@ RUN mkdir -p /opt/dotnet; \
     rm dotnet-install.sh
 ENV PATH=/opt/dotnet:$PATH
 
-
 ARG SMALLRNACOUNT_VERSION="1.0.1"
 RUN mkdir -p /opt/SmallRNACountBuilder; \
     cd /opt/SmallRNACountBuilder; \
@@ -69,3 +63,6 @@ RUN mkdir -p /opt/SmallRNACountBuilder; \
     rm SmallRNACountBuilder.v${SMALLRNACOUNT_VERSION}.zip; \
     dotnet /opt/SmallRNACountBuilder/SmallRNACountBuilder.dll --version
 
+RUN R -e "install.packages('pak');library('pak')"
+RUN R -e "pak::pak(c('tidyverse', 'vegan', 'yihui/knitr', 'genefilter', 'thelovelab/DESeq2'));library('tidyverse');library('vegan');library('knitr');library('genefilter');library('DESeq2')"
+RUN R -e "BiocManager::install(ask=FALSE)"
