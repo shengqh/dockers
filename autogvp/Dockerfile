@@ -1,1 +1,1 @@
-FROM pgc-images.sbgenomics.com/diskin-lab/autogvp:v1.0.5
+FROM pgc-images.sbgenomics.com/diskin-lab/autogvp:v2.0.3
